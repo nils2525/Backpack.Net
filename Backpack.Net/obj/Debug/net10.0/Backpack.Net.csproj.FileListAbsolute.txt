@@ -1,0 +1,13 @@
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\Backpack.Net.csproj.AssemblyReference.cache
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\Backpack.Net.GeneratedMSBuildEditorConfig.editorconfig
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\Backpack.Net.AssemblyInfoInputs.cache
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\Backpack.Net.AssemblyInfo.cs
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\Backpack.Net.csproj.CoreCompileInputs.cache
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\Backpack.Net.sourcelink.json
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\bin\Debug\net10.0\Backpack.Net.deps.json
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\bin\Debug\net10.0\Backpack.Net.dll
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\bin\Debug\net10.0\Backpack.Net.pdb
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\Backpack.Net.dll
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\refint\Backpack.Net.dll
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\Backpack.Net.pdb
+C:\Dev\CryptoTrader\sub\Backpack.Net\Backpack.Net\obj\Debug\net10.0\ref\Backpack.Net.dll
