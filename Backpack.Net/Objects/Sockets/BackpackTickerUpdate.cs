@@ -1,71 +1,37 @@
 using System.Text.Json.Serialization;
+using Backpack.Net.Converters;
+using CryptoExchange.Net.Converters.SystemTextJson;
 
-namespace Backpack.Net.Objects.Sockets
+namespace Backpack.Net.Objects.Sockets;
+
+/// <summary>Native Backpack TickerUpdate. See https://docs.backpack.exchange/#tag/Streams.</summary>
+public sealed class BackpackTickerUpdate : BackpackStreamUpdate
 {
-    /// <summary>
-    /// Ticker update payload pushed by the Backpack websocket <c>ticker.&lt;symbol&gt;</c> stream
-    /// (<see href="https://docs.backpack.exchange/#tag/Streams/Ticker"/>).
-    /// </summary>
-    public record BackpackTickerUpdate
-    {
-        /// <summary>
-        /// Event type (<c>ticker</c>).
-        /// </summary>
-        [JsonPropertyName("e")]
-        public string? EventType { get; set; }
+    /// <summary>[<c>o</c>] First price.</summary>
+    [JsonPropertyName("o")]
+    public decimal OpenPrice { get; set; }
 
-        /// <summary>
-        /// Event timestamp (microseconds).
-        /// </summary>
-        [JsonPropertyName("E")]
-        public long? EventTimestamp { get; set; }
+    /// <summary>[<c>c</c>] Last price.</summary>
+    [JsonPropertyName("c")]
+    public decimal LastPrice { get; set; }
 
-        /// <summary>
-        /// Market symbol (e.g. <c>SOL_USDC</c>).
-        /// </summary>
-        [JsonPropertyName("s")]
-        public string Symbol { get; set; } = string.Empty;
+    /// <summary>[<c>h</c>] High price.</summary>
+    [JsonPropertyName("h")]
+    public decimal HighPrice { get; set; }
 
-        /// <summary>
-        /// 24h opening price.
-        /// </summary>
-        [JsonPropertyName("o")]
-        public decimal? OpenPrice { get; set; }
+    /// <summary>[<c>l</c>] Low price.</summary>
+    [JsonPropertyName("l")]
+    public decimal LowPrice { get; set; }
 
-        /// <summary>
-        /// Latest price.
-        /// </summary>
-        [JsonPropertyName("c")]
-        public decimal? LastPrice { get; set; }
+    /// <summary>[<c>v</c>] Base asset volume.</summary>
+    [JsonPropertyName("v")]
+    public decimal BaseVolume { get; set; }
 
-        /// <summary>
-        /// 24h high price.
-        /// </summary>
-        [JsonPropertyName("h")]
-        public decimal? HighPrice { get; set; }
+    /// <summary>[<c>V</c>] Quote asset volume.</summary>
+    [JsonPropertyName("V")]
+    public decimal QuoteVolume { get; set; }
 
-        /// <summary>
-        /// 24h low price.
-        /// </summary>
-        [JsonPropertyName("l")]
-        public decimal? LowPrice { get; set; }
-
-        /// <summary>
-        /// 24h base-asset volume.
-        /// </summary>
-        [JsonPropertyName("v")]
-        public decimal? Volume { get; set; }
-
-        /// <summary>
-        /// 24h quote-asset volume.
-        /// </summary>
-        [JsonPropertyName("V")]
-        public decimal? QuoteVolume { get; set; }
-
-        /// <summary>
-        /// 24h trade count.
-        /// </summary>
-        [JsonPropertyName("n")]
-        public long? TradeCount { get; set; }
-    }
+    /// <summary>[<c>n</c>] Trade count.</summary>
+    [JsonPropertyName("n")]
+    public long Trades { get; set; }
 }

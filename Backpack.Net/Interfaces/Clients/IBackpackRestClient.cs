@@ -1,16 +1,10 @@
-using Backpack.Net.Interfaces.Clients.SpotApi;
 using CryptoExchange.Net.Interfaces.Clients;
 
-namespace Backpack.Net.Interfaces.Clients
+namespace Backpack.Net.Interfaces.Clients;
+
+/// <summary>Backpack native Rest client.</summary>
+public interface IBackpackRestClient : IRestClient<BackpackCredentials>
 {
-    /// <summary>
-    /// Client for accessing the Backpack REST API
-    /// </summary>
-    public interface IBackpackRestClient : IRestClient<BackpackCredentials>
-    {
-        /// <summary>
-        /// Spot API endpoints
-        /// </summary>
-        public IBackpackRestClientSpotApi SpotApi { get; }
-    }
+    /// <summary>Unified spot and perpetual API.</summary>
+    IBackpackRestClientExchangeApi ExchangeApi { get; }
 }

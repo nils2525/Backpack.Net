@@ -1,41 +1,29 @@
 using CryptoExchange.Net.Objects.Options;
 
-namespace Backpack.Net.Objects.Options
+namespace Backpack.Net.Objects.Options;
+
+/// <summary>Backpack Socket transport options.</summary>
+public sealed class BackpackSocketOptions : SocketExchangeOptions<BackpackEnvironment, BackpackCredentials>
 {
-    /// <summary>
-    /// Options for the BackpackSocketClient
-    /// </summary>
-    public class BackpackSocketOptions : SocketExchangeOptions<BackpackEnvironment, BackpackCredentials>
+    #region Properties
+    /// <summary>Default transport options.</summary>
+    internal static BackpackSocketOptions Default { get; set; } = new() { Environment = BackpackEnvironment.Live, SocketSubscriptionsCombineTarget = 1, MaxConcurrentResubscriptionsPerSocket = 1 };
+    /// <summary>Native exchange API options.</summary>
+    public SocketApiOptions ExchangeOptions { get; private set; } = new();
+    #endregion
+
+    #region Constructors
+    /// <summary>Creates transport options.</summary>
+    public BackpackSocketOptions() { Default?.Set(this); }
+    #endregion
+
+    #region Methods
+    /// <summary>Copies all options.</summary>
+    internal BackpackSocketOptions Set(BackpackSocketOptions target)
     {
-        /// <summary>
-        /// Default options for new clients
-        /// </summary>
-        internal static BackpackSocketOptions Default { get; set; } = new BackpackSocketOptions
-        {
-            Environment = BackpackEnvironment.Live,
-            MaxSocketConnections = 10,
-            SocketSubscriptionsCombineTarget = 1,
-            SocketIndividualSubscriptionCombineTarget = 1
-        };
-
-        /// <summary>
-        /// ctor
-        /// </summary>
-        public BackpackSocketOptions()
-        {
-            Default?.Set(this);
-        }
-
-        /// <summary>
-        /// Spot API options
-        /// </summary>
-        public SocketApiOptions SpotOptions { get; private set; } = new SocketApiOptions();
-
-        internal BackpackSocketOptions Set(BackpackSocketOptions targetOptions)
-        {
-            targetOptions = base.Set<BackpackSocketOptions>(targetOptions);
-            targetOptions.SpotOptions = SpotOptions.Set(targetOptions.SpotOptions);
-            return targetOptions;
-        }
+        base.Set(target);
+        ExchangeOptions.Set(target.ExchangeOptions);
+        return target;
     }
+    #endregion
 }

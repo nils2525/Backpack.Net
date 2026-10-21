@@ -1,39 +1,29 @@
 using CryptoExchange.Net.Objects.Options;
 
-namespace Backpack.Net.Objects.Options
+namespace Backpack.Net.Objects.Options;
+
+/// <summary>Backpack Rest transport options.</summary>
+public sealed class BackpackRestOptions : RestExchangeOptions<BackpackEnvironment, BackpackCredentials>
 {
-    /// <summary>
-    /// Options for the BackpackRestClient
-    /// </summary>
-    public class BackpackRestOptions : RestExchangeOptions<BackpackEnvironment, BackpackCredentials>
+    #region Properties
+    /// <summary>Default transport options.</summary>
+    internal static BackpackRestOptions Default { get; set; } = new() { Environment = BackpackEnvironment.Live };
+    /// <summary>Native exchange API options.</summary>
+    public RestApiOptions ExchangeOptions { get; private set; } = new();
+    #endregion
+
+    #region Constructors
+    /// <summary>Creates transport options.</summary>
+    public BackpackRestOptions() { Default?.Set(this); }
+    #endregion
+
+    #region Methods
+    /// <summary>Copies all options.</summary>
+    internal BackpackRestOptions Set(BackpackRestOptions target)
     {
-        /// <summary>
-        /// Default options for new clients
-        /// </summary>
-        internal static BackpackRestOptions Default { get; set; } = new BackpackRestOptions
-        {
-            Environment = BackpackEnvironment.Live,
-            AutoTimestamp = false
-        };
-
-        /// <summary>
-        /// ctor
-        /// </summary>
-        public BackpackRestOptions()
-        {
-            Default?.Set(this);
-        }
-
-        /// <summary>
-        /// Spot API options
-        /// </summary>
-        public RestApiOptions SpotOptions { get; private set; } = new RestApiOptions();
-
-        internal BackpackRestOptions Set(BackpackRestOptions targetOptions)
-        {
-            targetOptions = base.Set<BackpackRestOptions>(targetOptions);
-            targetOptions.SpotOptions = SpotOptions.Set(targetOptions.SpotOptions);
-            return targetOptions;
-        }
+        base.Set(target);
+        ExchangeOptions.Set(target.ExchangeOptions);
+        return target;
     }
+    #endregion
 }

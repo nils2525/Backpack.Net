@@ -1,20 +1,14 @@
 using System.Text.Json.Serialization;
 
-namespace Backpack.Net.Objects.Sockets
+namespace Backpack.Net.Objects.Sockets;
+
+/// <summary>Native public subscribe or unsubscribe request.</summary>
+internal sealed class BackpackSubscriptionRequest
 {
-    /// <summary>
-    /// Backpack websocket subscribe/unsubscribe payload (<see href="https://docs.backpack.exchange/#tag/Streams"/>).
-    /// </summary>
-    internal record BackpackSubscriptionRequest
-    {
-        [JsonPropertyName("method")]
-        public string Method { get; set; } = string.Empty;
-
-        [JsonPropertyName("params")]
-        public string[] Params { get; set; } = [];
-
-        [JsonPropertyName("signature")]
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        public string[]? Signature { get; set; }
-    }
+    /// <summary>[<c>method</c>] Subscription action.</summary>
+    [JsonPropertyName("method")]
+    public string Method { get; set; } = string.Empty;
+    /// <summary>[<c>params</c>] Exact stream identifiers.</summary>
+    [JsonPropertyName("params")]
+    public string[] Streams { get; set; } = [];
 }

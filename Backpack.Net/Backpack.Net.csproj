@@ -1,35 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0;netstandard2.0;netstandard2.1</TargetFrameworks>
+    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
-  </PropertyGroup>
-  <PropertyGroup>
-    <PackageId>Backpack.Net</PackageId>
+    <ImplicitUsings>enable</ImplicitUsings>
     <Authors>nils2525</Authors>
-    <PackageVersion>1.0.0</PackageVersion>
-    <AssemblyVersion>1.0.0</AssemblyVersion>
-    <FileVersion>1.0.0</FileVersion>
-    <Description>A .NET client library for the Backpack Exchange REST and WebSocket APIs.</Description>
-    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-    <PackageTags>Backpack;Backpack.Net;Backpack Client;Backpack API;CryptoCurrency;CryptoCurrency Exchange;CryptoExchange.Net</PackageTags>
-    <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/nils2525/Backpack.Net.git</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/nils2525/Backpack.Net</PackageProjectUrl>
+    <Version>2.0.0</Version>
+    <Description>Native Backpack Exchange REST and WebSocket market data clients.</Description>
+    <RepositoryUrl>https://github.com/nils2525/Backpack.Net</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <NeutralLanguage>en</NeutralLanguage>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
-    <NoWarn>$(NoWarn);SYSLIB1100;SYSLIB1101</NoWarn>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
-  <PropertyGroup Label="AOT" Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net7.0'))">
-    <IsAotCompatible>true</IsAotCompatible>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="CryptoExchange.Net" Version="11.1.1" />
-    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.101">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
+  <ItemGroup><PackageReference Include="CryptoExchange.Net" Version="13.1.0" /></ItemGroup>
 </Project>

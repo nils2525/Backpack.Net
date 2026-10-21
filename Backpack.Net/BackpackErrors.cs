@@ -1,13 +1,10 @@
 using CryptoExchange.Net.Objects.Errors;
 
-namespace Backpack.Net
+namespace Backpack.Net;
+
+/// <summary>Native error metadata; wrapper error semantics are owned by the application.</summary>
+internal static class BackpackErrors
 {
-    internal static class BackpackErrors
-    {
-        public static ErrorMapping Errors { get; } = new ErrorMapping(
-            [
-            ],
-            [
-            ]);
-    }
+    /// <summary>Unclassified native errors.</summary>
+    internal static ErrorMapping Errors { get; } = new([]);
 }

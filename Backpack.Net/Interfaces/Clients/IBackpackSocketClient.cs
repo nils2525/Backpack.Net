@@ -1,16 +1,10 @@
-using Backpack.Net.Interfaces.Clients.SpotApi;
 using CryptoExchange.Net.Interfaces.Clients;
 
-namespace Backpack.Net.Interfaces.Clients
+namespace Backpack.Net.Interfaces.Clients;
+
+/// <summary>Backpack native Socket client.</summary>
+public interface IBackpackSocketClient : ISocketClient<BackpackCredentials>
 {
-    /// <summary>
-    /// Client for accessing the Backpack WebSocket API
-    /// </summary>
-    public interface IBackpackSocketClient : ISocketClient<BackpackCredentials>
-    {
-        /// <summary>
-        /// Spot API endpoints
-        /// </summary>
-        public IBackpackSocketClientSpotApi SpotApi { get; }
-    }
+    /// <summary>Unified spot and perpetual API.</summary>
+    IBackpackSocketClientExchangeApi ExchangeApi { get; }
 }

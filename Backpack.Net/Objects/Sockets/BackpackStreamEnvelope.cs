@@ -1,23 +1,14 @@
-using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Backpack.Net.Objects.Sockets
-{
-    /// <summary>
-    /// Common envelope wrapping a Backpack websocket stream message (<see href="https://docs.backpack.exchange/#tag/Streams"/>).
-    /// </summary>
-    internal record BackpackStreamEnvelope
-    {
-        /// <summary>
-        /// Stream name (e.g. <c>ticker.SOL_USDC</c>).
-        /// </summary>
-        [JsonPropertyName("stream")]
-        public string? Stream { get; set; }
+namespace Backpack.Net.Objects.Sockets;
 
-        /// <summary>
-        /// Stream data payload.
-        /// </summary>
-        [JsonPropertyName("data")]
-        public JsonElement Data { get; set; }
-    }
+/// <summary>Native Backpack stream envelope.</summary>
+public sealed class BackpackStreamEnvelope<T>
+{
+    /// <summary>[<c>stream</c>] Exact native stream name.</summary>
+    [JsonPropertyName("stream")]
+    public string Stream { get; set; } = string.Empty;
+    /// <summary>[<c>data</c>] Stream payload.</summary>
+    [JsonPropertyName("data")]
+    public T Data { get; set; } = default!;
 }
