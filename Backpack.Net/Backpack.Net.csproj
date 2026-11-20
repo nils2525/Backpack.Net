@@ -11,5 +11,5 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
-  <ItemGroup><PackageReference Include="CryptoExchange.Net" Version="13.2.3" /></ItemGroup>
+  <ItemGroup><PackageReference Include="CryptoExchange.Net" Version="13.3.1" /></ItemGroup>
 </Project>
